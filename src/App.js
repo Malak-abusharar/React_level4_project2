@@ -6,6 +6,7 @@ import {
   MenuItem,
   ThemeProvider,
 } from "@mui/material";
+import Appbar from "components/Appbar";
 import React, { useRef, useState } from "react";
 import getDesignToken from "styles/MyTheme";
 
@@ -28,6 +29,7 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <div className="App">
+        <Appbar/>
         <Button
           onClick={() => {
             localStorage.setItem(
