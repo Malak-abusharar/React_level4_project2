@@ -23,7 +23,6 @@ function App() {
   const closeMenu = () => {
     setisOpen(false);
   };
-  const inputElement = useRef(null);
 
   return (
     <ThemeProvider theme={theme}>
@@ -44,31 +43,7 @@ function App() {
           change theme
         </Button>
 
-        <Button
-        ref={inputElement}
-          sx={{ marginLeft: "200px" }}
-          variant="contained"
-          onClick={() => {
-            setisOpen(!isOpen);
-          }}
-        >
-          Dashboard
-        </Button>
-        <Menu
-          id="basic-menu"
-          anchorEl={inputElement.current}
-          open={isOpen}
-          onClose={closeMenu}
-          slotProps={{
-            list: {
-              "aria-labelledby": "basic-button",
-            },
-          }}
-        >
-          <MenuItem onClick={closeMenu}>Profile</MenuItem>
-          <MenuItem onClick={closeMenu}>My account</MenuItem>
-          <MenuItem onClick={closeMenu}>Logout</MenuItem>
-        </Menu>
+  
       </div>
     </ThemeProvider>
   );

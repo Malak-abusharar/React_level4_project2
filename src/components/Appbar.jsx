@@ -16,6 +16,7 @@ import MailIcon from '@mui/icons-material/Mail';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import MoreIcon from '@mui/icons-material/MoreVert';
 import { useRef, useState } from 'react';
+import { Avatar } from '@mui/material';
 
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
@@ -58,7 +59,30 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 export default function Appbar() {
   const refMenuMobile = useRef(null);
   const [showMobileMenu, setshowMobileMenu] = useState(false);
-    const renderMobileMenu = (
+
+  const refMenuBiggerScreen = useRef(null);
+  const [showbiggerScreenMenu, setshowbiggerScreenMenu] = useState(false);
+  const renderMenu = (
+    <Menu
+      anchorEl={refMenuBiggerScreen.current}
+      open={showbiggerScreenMenu}
+      onClose={() => {
+        setshowbiggerScreenMenu(false)
+      }
+      }
+    >
+      <MenuItem onClick={() => {
+        setshowbiggerScreenMenu(false)
+      }
+      }>Profile</MenuItem>
+      <MenuItem onClick={() => {
+        setshowbiggerScreenMenu(false)
+      }
+      }>My account</MenuItem>
+    </Menu>
+  );
+
+  const renderMobileMenu = (
     <Menu
       anchorEl={refMenuMobile.current}
       open={showMobileMenu}
@@ -152,14 +176,19 @@ export default function Appbar() {
               </Badge>
             </IconButton>
             <IconButton
+            ref={refMenuBiggerScreen}
               size="large"
               edge="end"
               aria-label="account of current user"
               aria-haspopup="true"
-              // onClick={handleProfileMenuOpen}
+            onClick={() => {
+        setshowbiggerScreenMenu(!showbiggerScreenMenu)
+      }
+      }
               color="inherit"
             >
-              <AccountCircle />
+              {/* <AccountCircle /> */}
+              <Avatar sx={{width:"30px", height:"30px"}} src="./images/user3.webp" />
             </IconButton>
           </Box>
           <Box sx={{ display: { xs: 'flex', md: 'none' } }}>
@@ -180,6 +209,7 @@ export default function Appbar() {
         </Toolbar>
       </AppBar>
             {renderMobileMenu}
+            {renderMenu}
 
       </Box>
   )
