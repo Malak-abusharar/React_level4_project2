@@ -34,10 +34,9 @@ function App() {
       <Appbar />
 
       <Stack direction={"row"}>
-        {/* <MyList setmyMode={setmyMode} theme={theme}/> */}
         <MyList
         {...{setmyMode, theme}}/>
-        <Typography sx={{flexGrow:"10"}} className="border" variant="h6">
+        <Typography sx={{flexGrow:"10", height:"1000px"}} className="border" variant="h6">
           box2
         </Typography>
         <Typography sx={{flexGrow:"2"}} className="border" variant="h6">
