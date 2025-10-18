@@ -1,17 +1,14 @@
 import {
-  Button,
+  Box,
   createTheme,
   CssBaseline,
-  Divider,
-  Menu,
-  MenuItem,
   Stack,
   ThemeProvider,
   Typography,
 } from "@mui/material";
 import Appbar from "components/Appbar";
 import MyList from "components/MyList";
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import getDesignToken from "styles/MyTheme";
 
 function App() {
@@ -33,16 +30,18 @@ function App() {
       <CssBaseline />
       <Appbar />
 
-      <Stack direction={"row"}>
-        <MyList
-        {...{setmyMode, theme}}/>
-        <Typography sx={{flexGrow:"10", height:"1000px"}} className="border" variant="h6">
-          box2
-        </Typography>
-        <Typography sx={{flexGrow:"2"}} className="border" variant="h6">
-          box3
-        </Typography>
-      </Stack>
+<Box className={theme.palette.mode}>
+        <Stack direction={"row"}>
+          <MyList
+          {...{setmyMode, theme}}/>
+          <Typography sx={{flexGrow:"10", height:"1000px"}} className="border mycolor" variant="h6">
+            box2
+          </Typography>
+          <Typography sx={{flexGrow:"2"}} className="border" variant="h6">
+            box3
+          </Typography>
+        </Stack>
+</Box>
 
 
 

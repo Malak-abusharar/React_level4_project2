@@ -1,7 +1,7 @@
-import { Box, Button, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material'
+import { Box, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Switch } from '@mui/material'
 import React from 'react'
-import InboxIcon from '@mui/icons-material/Inbox';
-import { AccountBox, Article, Group, Home, Person, Settings, Storefront } from '@mui/icons-material';
+import LightModeIcon from '@mui/icons-material/LightMode';
+import { AccountBox, Article, DarkMode, Group, Home, Person, Settings, Storefront } from '@mui/icons-material';
 export default function MyList({setmyMode,theme}) {
 const myList = [
 { title: "Homepage", icon: <Home /> },
@@ -13,7 +13,7 @@ const myList = [
 { title: "Profile", icon: <AccountBox /> },
 ];
   return (
-    <Box sx={{flexGrow:"1", display:{xs:"none",md:"block"}}} className="border">
+    <Box sx={{flexGrow:"1", display:{xs:"none",md:"block"},bgcolor:theme.palette.favColor.main}}>
     <List sx={{position:"fixed"}}>
       {myList.map((item) => {
         return(
@@ -28,20 +28,28 @@ const myList = [
         )
       }
       )}
-      
-    <Button
-        onClick={() => {
-          localStorage.setItem(
+  
+       <ListItem>
+        <ListItemIcon>
+          {/* <DarkMode /> */}
+          {theme.palette.mode === "dark"? <DarkMode /> : <LightModeIcon/>}
+        </ListItemIcon>
+        <ListItemText primary={theme.palette.mode}/>
+        <Switch
+          edge="end"
+          onChange={() => {
+              localStorage.setItem(
             "currentMode",
             theme.palette.mode === "dark" ? "light" : "dark"
           );
           setmyMode(theme.palette.mode === "light" ? "dark" : "light");
-        }}
-        variant="text"
-        color="primary"
-      >
-        change theme
-      </Button>
+          }
+          }
+          inputProps={{
+            'aria-labelledby': 'switch-list-label-wifi',
+          }}
+        />
+      </ListItem>
     </List>
     </Box>
   )

@@ -5,3 +5,9 @@
 .border{
   border: 3px solid red;
 }
+.mycolor{
+  color: red;
+}
+.dark .mycolor{
+  color: rgb(30, 171, 52);
+}

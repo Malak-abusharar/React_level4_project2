@@ -1,4 +1,4 @@
-import { teal,grey} from '@mui/material/colors';
+import { teal} from '@mui/material/colors';
 
 const getDesignToken = (mode) => ({
     palette: {
@@ -10,8 +10,8 @@ const getDesignToken = (mode) => ({
               main: "#647488",
             },
             favColor:{
-              main:grey[300]
-            },
+              main:"rgb(193,193,193)"    ,    
+              },
           }
         : {
             // palette values for dark mode
@@ -19,7 +19,7 @@ const getDesignToken = (mode) => ({
               main: teal[500],
             },
               favColor:{
-              main: grey[600]
+              main: null,
             },
           }),
     },
