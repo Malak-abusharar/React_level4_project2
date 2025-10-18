@@ -7,8 +7,10 @@ import {
   MenuItem,
   Stack,
   ThemeProvider,
+  Typography,
 } from "@mui/material";
 import Appbar from "components/Appbar";
+import MyList from "components/MyList";
 import React, { useRef, useState } from "react";
 import getDesignToken from "styles/MyTheme";
 
@@ -29,31 +31,21 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-        <Appbar/>
-        <Button
-          onClick={() => {
-            localStorage.setItem(
-              "currentMode",
-              theme.palette.mode === "dark" ? "light" : "dark"
-            );
-            setmyMode(theme.palette.mode === "light" ? "dark" : "light");
-          }}
-          variant="text"
-          color="primary"
-        >
-          change theme
-        </Button>
-  <br/>
-  <br/>
-  <br/>
+      <Appbar />
 
-<Stack
-divider={<Divider orientation="vertical" flexItem />}
-className="border" spacing={5} direction="row">
-  <Button sx={{textTransform:"none"}} variant="contained">Child 1</Button>
-  <Button variant="contained">Child 2</Button>
-  <Button variant="contained">Child 3</Button>
-</Stack>
+      <Stack direction={"row"}>
+        {/* <MyList setmyMode={setmyMode} theme={theme}/> */}
+        <MyList
+        {...{setmyMode, theme}}/>
+        <Typography sx={{flexGrow:"10"}} className="border" variant="h6">
+          box2
+        </Typography>
+        <Typography sx={{flexGrow:"2"}} className="border" variant="h6">
+          box3
+        </Typography>
+      </Stack>
+
+
 
     </ThemeProvider>
   );
