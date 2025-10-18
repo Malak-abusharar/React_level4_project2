@@ -2,8 +2,10 @@ import {
   Button,
   createTheme,
   CssBaseline,
+  Divider,
   Menu,
   MenuItem,
+  Stack,
   ThemeProvider,
 } from "@mui/material";
 import Appbar from "components/Appbar";
@@ -27,7 +29,6 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <div className="App">
         <Appbar/>
         <Button
           onClick={() => {
@@ -42,9 +43,18 @@ function App() {
         >
           change theme
         </Button>
+  <br/>
+  <br/>
+  <br/>
 
-  
-      </div>
+<Stack
+divider={<Divider orientation="vertical" flexItem />}
+className="border" spacing={5} direction="row">
+  <Button sx={{textTransform:"none"}} variant="contained">Child 1</Button>
+  <Button variant="contained">Child 2</Button>
+  <Button variant="contained">Child 3</Button>
+</Stack>
+
     </ThemeProvider>
   );
 }
