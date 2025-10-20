@@ -9,8 +9,9 @@ import Typography from "@mui/material/Typography";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Box, Menu, MenuItem } from "@mui/material";
+import { Box, Checkbox, Menu, MenuItem } from "@mui/material";
 import { useRef, useState } from "react";
+import { Bookmark, BookmarkBorder, Favorite, FavoriteBorder } from "@mui/icons-material";
 export default function Posts() {
   const myCards = [
     {
@@ -94,12 +95,15 @@ export default function Posts() {
               </Typography>
             </CardContent>
             <CardActions disableSpacing>
-              <IconButton aria-label="add to favorites">
-                <FavoriteIcon />
-              </IconButton>
+  <Checkbox icon={<FavoriteBorder />} checkedIcon={<Favorite sx={{color:"red"}} />} />  
               <IconButton aria-label="share">
                 <ShareIcon />
               </IconButton>
+              <Box flexGrow={1}/>
+                <Checkbox
+        icon={<BookmarkBorder />}
+        checkedIcon={<Bookmark/>}
+      />
             </CardActions>
           </Card>
         );
