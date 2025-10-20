@@ -99,7 +99,7 @@ export default function Posts() {
               <IconButton aria-label="share">
                 <ShareIcon />
               </IconButton>
-              <Box flexGrow={1}/>
+              <Box flexGrow={1}></Box>
                 <Checkbox
         icon={<BookmarkBorder />}
         checkedIcon={<Bookmark/>}

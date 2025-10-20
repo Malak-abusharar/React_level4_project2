@@ -9,6 +9,7 @@ import {
 import Appbar from "components/Appbar";
 import MyList from "components/MyList";
 import Posts from "components/Posts";
+import RightBar from "components/RightBar";
 import React, { useState } from "react";
 import getDesignToken from "styles/MyTheme";
 
@@ -37,9 +38,10 @@ function App() {
           {...{setmyMode, theme}}/>
 
           <Posts/>
-          <Typography sx={{flexGrow:"2"}} className="border" variant="h6">
+          {/* <Typography sx={{flexGrow:"2"}} className="border" variant="h6">
             box3
-          </Typography>
+          </Typography> */}
+          <RightBar theme={theme}/>
         </Stack>
 </Box>
 

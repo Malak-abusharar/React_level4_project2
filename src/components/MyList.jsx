@@ -13,7 +13,7 @@ const myList = [
 { title: "Profile", icon: <AccountBox /> },
 ];
   return (
-    <Box sx={{flexGrow:"1", display:{xs:"none",md:"block"},bgcolor:theme.palette.favColor.main}}>
+    <Box sx={{flexGrow:"2", display:{xs:"none",md:"block"},bgcolor:theme.palette.favColor.main}}>
     <List sx={{position:"fixed"}}>
       {myList.map((item) => {
         return(
