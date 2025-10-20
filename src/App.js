@@ -8,6 +8,7 @@ import {
 } from "@mui/material";
 import Appbar from "components/Appbar";
 import MyList from "components/MyList";
+import Posts from "components/Posts";
 import React, { useState } from "react";
 import getDesignToken from "styles/MyTheme";
 
@@ -34,9 +35,8 @@ function App() {
         <Stack direction={"row"}>
           <MyList
           {...{setmyMode, theme}}/>
-          <Typography sx={{flexGrow:"10", height:"1000px"}} className="border mycolor" variant="h6">
-            box2
-          </Typography>
+
+          <Posts/>
           <Typography sx={{flexGrow:"2"}} className="border" variant="h6">
             box3
           </Typography>
