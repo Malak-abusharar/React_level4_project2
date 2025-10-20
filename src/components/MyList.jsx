@@ -34,7 +34,7 @@ const myList = [
           {/* <DarkMode /> */}
           {theme.palette.mode === "dark"? <DarkMode /> : <LightModeIcon/>}
         </ListItemIcon>
-        <ListItemText primary={theme.palette.mode}/>
+        <ListItemText sx={{textTransform:"capitalize"}} primary={theme.palette.mode}/>
         <Switch
           edge="end"
           onChange={() => {
