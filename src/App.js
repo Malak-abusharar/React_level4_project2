@@ -4,8 +4,8 @@ import {
   CssBaseline,
   Stack,
   ThemeProvider,
-  Typography,
 } from "@mui/material";
+import AddPost from "components/AddPost";
 import Appbar from "components/Appbar";
 import MyList from "components/MyList";
 import Posts from "components/Posts";
@@ -43,6 +43,7 @@ function App() {
           <Posts/>
           <RightBar theme={theme}/>
         </Stack>
+        <AddPost/>
 </Box>
 
 
