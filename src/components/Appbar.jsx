@@ -56,7 +56,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   },
 }));
 
-export default function Appbar() {
+export default function Appbar({ showList, setshowList}) {
   const refMenuMobile = useRef(null);
   const [showMobileMenu, setshowMobileMenu] = useState(false);
 
@@ -137,11 +137,15 @@ export default function Appbar() {
     <AppBar position="sticky">
       <Toolbar>
         <IconButton
+        onClick={() => {
+          showList === "none"? setshowList("block") : setshowList("none");
+        }
+        }
           size="large"
           edge="start"
           color="inherit"
           aria-label="open drawer"
-          sx={{ mr: 2 }}
+          sx={{ mr: 2, display:{xs:"block", md:"none"} }}
         >
           <MenuIcon />
         </IconButton>
@@ -151,7 +155,7 @@ export default function Appbar() {
           component="div"
           sx={{ display: { xs: "none", sm: "block" } }}
         >
-          MUI
+          React Course - Level4
         </Typography>
         <Search>
           <SearchIconWrapper>

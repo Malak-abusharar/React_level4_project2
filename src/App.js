@@ -14,6 +14,8 @@ import React, { useState } from "react";
 import getDesignToken from "styles/MyTheme";
 
 function App() {
+    const [showList, setshowList] = useState("none");
+
   const [mode, setmyMode] = useState(
     localStorage.getItem("currentMode") === null
       ? "dark"
@@ -30,17 +32,15 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Appbar />
+      <Appbar
+      {...{showList,setshowList}} />
 
 <Box className={theme.palette.mode}>
         <Stack direction={"row"}>
           <MyList
-          {...{setmyMode, theme}}/>
+        {...{ setmyMode, theme, setshowList, showList }}/>
 
           <Posts/>
-          {/* <Typography sx={{flexGrow:"2"}} className="border" variant="h6">
-            box3
-          </Typography> */}
           <RightBar theme={theme}/>
         </Stack>
 </Box>

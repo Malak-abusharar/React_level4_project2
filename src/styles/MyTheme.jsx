@@ -7,10 +7,10 @@ const getDesignToken = (mode) => ({
         ? {
             // palette values for Light mode
             malak: {
-              main: "#647488",
+              main: "#64748B",
             },
             favColor:{
-              main:"rgb(193,193,193)"    ,    
+               main: "rgb(247, 247, 247)",     
               },
           }
         : {
