@@ -6,31 +6,35 @@ import CardActions from "@mui/material/CardActions";
 import Avatar from "@mui/material/Avatar";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-import FavoriteIcon from "@mui/icons-material/Favorite";
 import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Box, Checkbox, Menu, MenuItem } from "@mui/material";
-import { useRef, useState } from "react";
-import { Bookmark, BookmarkBorder, Favorite, FavoriteBorder } from "@mui/icons-material";
+import { Box, Checkbox, Menu, MenuItem, useTheme } from "@mui/material";
+import { useState } from "react";
+import {
+  Bookmark,
+  BookmarkBorder,
+  Favorite,
+  FavoriteBorder,
+} from "@mui/icons-material";
 export default function Posts() {
   const myCards = [
     {
       letter: "H",
-      color: "purple",
+      color: "#800080",
       userName: "Haya ali",
       imgLink:
         "https://images.pexels.com/photos/34311933/pexels-photo-34311933.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
       letter: "N",
-      color: "teal",
+      color: "#008080",
       userName: "Noor moh",
       imgLink:
         "https://images.pexels.com/photos/18488300/pexels-photo-18488300.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
       letter: "M",
-      color: "pink",
+      color: "#FFC0CB",
       userName: "Malak sh",
       imgLink:
         "https://images.pexels.com/photos/34163375/pexels-photo-34163375.jpeg?auto=compress&cs=tinysrgb&w=800",
@@ -40,7 +44,7 @@ export default function Posts() {
   const [anchorEl, setAnchorEl] = useState(null);
 
   const open = Boolean(anchorEl);
-    const handleClick = (event) => {
+  const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
   const handleClose = () => {
@@ -52,29 +56,30 @@ export default function Posts() {
       <MenuItem onClick={handleClose}>My account</MenuItem>
     </Menu>
   );
-
+  const theme = useTheme();
   return (
     // 1- Card Header
     // 2- Card Media
     // 3- Card Content
     // 4-Card Actions
-    <Box sx={{ flexGrow: "3"}} className="mycolor">
+    <Box component="main" sx={{ flexGrow: "3" }} className="mycolor">
       {myCards.map((item) => {
         return (
-          <Card sx={{ maxWidth: 420, mx: "auto", my: 5 }}>
+          <Card key={item.imgLink} sx={{ maxWidth: 420, mx: "auto", my: 5 }}>
             <CardHeader
               avatar={
-                <Avatar sx={{ bgcolor: item.color }} aria-label="recipe">
+                <Avatar
+                  sx={{
+                    color: theme.palette.getContrastText(item.color),
+                    bgcolor: item.color,
+                  }}
+                  aria-label="recipe"
+                >
                   {item.letter}
                 </Avatar>
               }
               action={
-                <IconButton
-                  onClick={
-                      handleClick
-                  }
-                  aria-label="settings"
-                >
+                <IconButton onClick={handleClick} aria-label="settings">
                   <MoreVertIcon />
                 </IconButton>
               }
@@ -95,15 +100,15 @@ export default function Posts() {
               </Typography>
             </CardContent>
             <CardActions disableSpacing>
-  <Checkbox icon={<FavoriteBorder />} checkedIcon={<Favorite sx={{color:"red"}} />} />  
+              <Checkbox
+                icon={<FavoriteBorder />}
+                checkedIcon={<Favorite sx={{ color: "red" }} />}
+              />
               <IconButton aria-label="share">
                 <ShareIcon />
               </IconButton>
               <Box flexGrow={1}></Box>
-                <Checkbox
-        icon={<BookmarkBorder />}
-        checkedIcon={<Bookmark/>}
-      />
+              <Checkbox icon={<BookmarkBorder />} checkedIcon={<Bookmark />} />
             </CardActions>
           </Card>
         );

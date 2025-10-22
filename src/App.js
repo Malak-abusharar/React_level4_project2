@@ -2,6 +2,7 @@ import {
   Box,
   createTheme,
   CssBaseline,
+  Divider,
   Stack,
   ThemeProvider,
 } from "@mui/material";
@@ -14,7 +15,7 @@ import React, { useState } from "react";
 import getDesignToken from "styles/MyTheme";
 
 function App() {
-    const [showList, setshowList] = useState("none");
+  const [showList, setshowList] = useState("none");
 
   const [mode, setmyMode] = useState(
     localStorage.getItem("currentMode") === null
@@ -24,30 +25,23 @@ function App() {
       : "dark"
   );
   const theme = React.useMemo(() => createTheme(getDesignToken(mode)), [mode]);
-  const [isOpen, setisOpen] = useState(false);
-  const closeMenu = () => {
-    setisOpen(false);
-  };
-
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Appbar
-      {...{showList,setshowList}} />
+      <Appbar {...{ showList, setshowList }} />
 
-<Box className={theme.palette.mode}>
-        <Stack direction={"row"}>
-          <MyList
-        {...{ setmyMode, theme, setshowList, showList }}/>
+      <Box className={theme.palette.mode}>
+        <Stack
+          divider={<Divider orientation="vertical" flexItem />}
+          direction={"row"}
+        >
+          <MyList {...{ setmyMode, theme, setshowList, showList }} />
 
-          <Posts/>
-          <RightBar theme={theme}/>
+          <Posts />
+          <RightBar theme={theme} />
         </Stack>
-        <AddPost/>
-</Box>
-
-
-
+        <AddPost />
+      </Box>
     </ThemeProvider>
   );
 }

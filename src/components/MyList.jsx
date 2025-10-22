@@ -31,7 +31,8 @@ export default function MyList({ setmyMode, theme, showList, setshowList }) {
   ];
   return (
     <Box
-    className="myList"
+      component="nav"
+      className="myList"
       sx={{
         minWidth: "200px",
         flexGrow: "2",

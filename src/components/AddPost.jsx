@@ -51,13 +51,14 @@ export default function AddPost() {
             top: "50%",
             left: "50%",
             transform: "translate(-50%,-50%)",
-            padding:"20px",
-            borderRadius:"5px",
+            padding: "20px",
+            borderRadius: "5px",
             position: "fixed",
             bgcolor: theme.palette.background.default,
+            width: { xs: "80%", sm: 400 },
           }}
         >
-      <Typography
+          <Typography
             sx={{ textAlign: "center", mb: 1 }}
             variant="h6"
             component="h2"
